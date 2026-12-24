@@ -170,16 +170,14 @@ def check_nodes(pool):
     
     # creates a new pool (nodes are different)
     def nnodes(pool):
-        return getattr(pool, '_'+new_pool.__name__+'__nodes')
+        res = getattr(pool, '_'+new_pool.__name__+'__nodes')
+        return cpu_count() if res is None else res
     old_nodes = nnodes(pool)
     pool = new_pool(nodes=half, id=tag)
     new_nodes = nnodes(pool)
-    if isinstance(pool, ParallelPool):
-        print('SKIPPING: new_pool check for ParallelPool')#FIXME
-    else:
-        res = pool.map(squared, range(2))
-        assert res == [0, 1]
-        assert new_nodes < old_nodes
+    res = pool.map(squared, range(2))
+    assert res == [0, 1]
+    assert new_nodes < old_nodes
 
     pool.close()
     try:
@@ -196,11 +194,8 @@ def check_nodes(pool):
         pool.restart() # restart old pool
     else: # creates a new pool (update nodes)
         pool = new_pool(id=tag)
-    if isinstance(pool, ParallelPool):
-        print('SKIPPING: new_pool check for ParallelPool')#FIXME
-    else:
-        res = pool.map(squared, range(2))
-        assert res == [0, 1]
+    res = pool.map(squared, range(2))
+    assert res == [0, 1]
     pool.close()
     # doesn't create a new pool... IS IT BETTER IF IT DOES?
     pool = new_pool(id=tag)
