@@ -20,7 +20,7 @@ Usage:
     >>> print( pick() )
     '''
 
-    def __init__(self, min=0, max=64*1024):
+    def __init__(self, min=0, max=65535):
         '''select a port number from a given range.
 
 The first call will return a random number from the available range,
@@ -28,7 +28,7 @@ and each subsequent call will return the next number in the range.
 
 Args:
     min -- minimum port number  [default = 0]
-    max -- maximum port number  [default = 65536]
+    max -- maximum port number  [default = 65535]
         '''
         self.min = min
         self.max = max
@@ -53,12 +53,12 @@ Args:
             return self.current
         return
 
-def randomport(min=1024, max=65536):
+def randomport(min=1024, max=65535):
     '''select a random port number
 
 Args:
     min -- minimum port number  [default = 1024]
-    max -- maximum port number  [default = 65536]
+    max -- maximum port number  [default = 65535]
     '''
     return portnumber(min, max)()
 

@@ -139,7 +139,7 @@ class XMLRPCServer(Server, SimpleXMLRPCDispatcher):
         from pathos.portpicker import portnumber
         s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         if port == 0: #Get a random port
-            pick = portnumber(min=port, max=64*1024)
+            pick = portnumber(min=port, max=65535)
             while True:
                 try:
                     port = pick()
