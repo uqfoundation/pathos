@@ -250,6 +250,7 @@ def clear_stats(*args):
 
 def get_stats(*args):
     "get all stored profiling results for the current thread/process"
+    res = None
     try: res = profiler.getstats()
     except AttributeError: pass
     except NameError: pass
